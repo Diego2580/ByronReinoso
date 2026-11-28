@@ -1,0 +1,150 @@
+.section {
+  --champagne: #d6c4a3;
+  background: #20251e;
+  color: #efede5;
+  padding: clamp(64px, 8vw, 136px) clamp(20px, 4vw, 76px);
+  scroll-margin-top: 88px;
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "copy copy" "personal professional" "link link";
+  align-items: start;
+  gap: 30px clamp(14px, 2vw, 36px);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.copy { grid-area: copy; }
+.eyebrow, .spread figcaption {
+  color: var(--champagne);
+  font: 400 clamp(10px, .74vw, 12px)/1.5 var(--font-mono), monospace;
+  letter-spacing: .09em;
+}
+
+.title {
+  margin: clamp(20px, 2.3vw, 36px) 0 clamp(24px, 2.6vw, 40px);
+  font: 400 clamp(28px, 4.6vw, 44px)/1.13 var(--font-display), Georgia, serif;
+}
+.mask, .mask > span { display: block; }
+.mask { overflow: clip; padding-block: .06em; margin-block: -.06em; }
+.mask:first-child {
+  margin-bottom: .25em;
+  font-size: clamp(54px, 8vw, 92px);
+  line-height: 1.06;
+}
+.mask:last-child { color: var(--champagne); }
+.description {
+  max-width: 39ch;
+  color: #dfe2d8;
+  font: 400 clamp(16px, 1.2vw, 19px)/1.65 var(--font-sans), sans-serif;
+}
+
+.personal { grid-area: personal; }
+.professional { grid-area: professional; margin-top: clamp(24px, 4vw, 40px); }
+.frame {
+  /* Keep the offset frame within the surrounding column gap and section padding. */
+  --frame-offset: clamp(4px, .65vw, 10px);
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid #bdae8780;
+  transform: translate(var(--frame-offset), calc(-1 * var(--frame-offset)));
+}
+.professional .frame::before {
+  transform: translate(calc(-1 * var(--frame-offset)), var(--frame-offset));
+}
+.professional .frame { aspect-ratio: 5 / 7; }
+.frame img {
+  object-fit: cover;
+  object-position: center 35%;
+  filter: saturate(.68) contrast(.96) sepia(.08);
+}
+.spread figcaption {
+  padding-top: 16px;
+  color: #e2d1b3;
+}
+
+.monogram {
+  position: absolute;
+  inset: auto 0 8px auto;
+  color: #bdae87a6;
+  font: italic 400 34px/1 var(--font-editorial), Georgia, serif;
+  letter-spacing: -.08em;
+  pointer-events: none;
+}
+
+.link {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding-inline: 4px;
+  font: 600 16px/1.4 var(--font-sans), sans-serif;
+}
+.linkIcon {
+  display: grid;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  color: var(--champagne);
+}
+.link:focus-visible { outline: 2px solid var(--champagne); outline-offset: 5px; }
+.link:focus-visible .linkIcon {
+  background: var(--champagne);
+  color: #20251e;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .linkIcon {
+    background: #d6c4a326;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .linkIcon { transition: background-color .25s ease, color .25s ease; }
+  .link svg { transition: transform .25s ease; }
+  .link:focus-visible svg { transform: translate(2px, -2px); }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover svg { transform: translate(2px, -2px); }
+  }
+}
+
+@media (min-width: 62rem) and (hover: hover) and (pointer: fine) {
+  .frame:hover img { filter: saturate(1) contrast(1) sepia(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame img { transition: filter .45s ease; }
+  }
+}
+
+@media (min-width: 62rem) {
+  .spread {
+    max-width: 1460px;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 44fr) minmax(0, 28fr);
+    grid-template-areas:
+      "personal . professional"
+      "personal copy professional"
+      "personal link professional"
+      "personal . professional";
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+  .copy { align-self: end; text-align: center; }
+  .description { margin-inline: auto; }
+  .title { font-size: clamp(29px, 2.8vw, 46px); }
+  .link { justify-self: center; margin-top: 24px; }
+  .personal { align-self: start; }
+  .professional { align-self: end; margin-top: clamp(40px, 6vw, 104px); }
+  .monogram { inset: calc(100% + 12px) auto auto 50%; translate: -50% 0; }
+}
