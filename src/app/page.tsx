@@ -3,7 +3,7 @@ import { ServicesSection } from "@/features/services/components/ServicesSection"
 import { HomeAbout } from "@/features/about/components/HomeAbout";
 import { HomeMethod } from "@/features/method/components/HomeMethod";
 import { HomeProjects } from "@/features/projects/components/HomeProjects";
-import { ContactTeaser } from "@/features/booking/components/ContactTeaser";
+import { HomeContact } from "@/features/booking/components/HomeContact";
 export default function Home() {
   return (
     <main id="contenido">
@@ -12,7 +12,7 @@ export default function Home() {
       <HomeProjects />
       <HomeMethod />
       <HomeAbout />
-      <ContactTeaser />
+      <HomeContact />
     </main>
   );
 }
