@@ -1,0 +1,40 @@
+export const solutions = [
+  {
+    id: "presencia",
+    number: "01",
+    title: "Presencia",
+    goal: "Conectar",
+    summary: "Presenta tu negocio y facilita el contacto.",
+    features: ["Presentación del negocio", "Servicios y oferta", "Ubicación", "Información de contacto", "Acceso a WhatsApp cuando esté configurado"],
+    body: "Una web para presentar tu negocio, mostrar qué ofreces, dónde estás y facilitar el contacto con tus clientes.",
+    detail: "Negocios locales, restaurantes y profesionales que necesitan una presencia digital clara y profesional.",
+    image: "/solutions/presencia.webp",
+    alt: "Concepto de una web para cafetería con foto de café, menú y acceso a la ubicación.",
+  },
+  {
+    id: "clientes",
+    number: "02",
+    title: "Web Comercial",
+    goal: "Convencer",
+    summary: "Muestra tu trabajo y capta consultas comerciales.",
+    features: ["Presentación de servicios", "Proyectos y trabajos realizados", "Diferenciadores", "Información comercial", "Formularios de contacto, según alcance"],
+    body: "Una web diseñada para presentar tus servicios, mostrar tus proyectos y convertir visitas en oportunidades comerciales.",
+    detail: "Empresas de construcción, contratistas y negocios que necesitan transmitir confianza y conseguir solicitudes comerciales.",
+    image: "/solutions/comercial.webp",
+    alt: "Concepto de una web de construcción con una vivienda en obra, servicios, proyectos y cotización.",
+  },
+  {
+    id: "experiencia",
+    number: "03",
+    title: "Experiencia Digital",
+    goal: "Diferenciar",
+    summary: "Diferencia tu marca con diseño e interacción.",
+    features: ["Narrativa visual", "Animaciones", "Interacciones", "Elementos 3D cuando aporten valor", "Diseño personalizado"],
+    body: "Una experiencia web que combina diseño, narrativa visual e interacciones para construir una presencia digital diferenciada.",
+    detail: "Marcas y negocios que buscan una presentación digital más sofisticada y una experiencia visual memorable.",
+    image: "/solutions/experiencia.webp",
+    alt: "Concepto editorial para un estudio de arquitectura con fotografía monumental y galería en capas.",
+  },
+];
+
+export type Solution = (typeof solutions)[number];
