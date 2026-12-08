@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, MoveUpRight } from "lucide-react";
 import { services } from "@/content/services";
 import { BookingLink } from "@/components/ui/BookingLink";
+import { HomeServiceMotion, HomeServiceVisual } from "./HomeServiceVisual";
 import s from "./services.module.css";
 function ServiceVisual({ index }: { index: number }) {
   return (
@@ -62,13 +63,14 @@ function ServiceVisual({ index }: { index: number }) {
   );
 }
 export function ServicesSection({ home = false }: { home?: boolean }) {
+  const Content = home ? HomeServiceMotion : "div";
   return (
     <section
       id="soluciones"
       className={`${s.section} ${home ? s.home : ""}`}
       aria-labelledby="services-title"
     >
-      <div className="wrap">
+      <Content className="wrap">
         <div className={s.heading}>
           <div>
             <p className={s.eyebrow}>{home ? "03" : "04"} / SOLUCIONES</p>
@@ -84,9 +86,12 @@ export function ServicesSection({ home = false }: { home?: boolean }) {
           </p>
         </div>
         <div className={s.grid}>
-          {services.map((service, i) => (
+          {services.map((service, i) => {
+            const title = home ? ["Presencia", "Web Comercial", "Experiencia Digital"][i] : service.title;
+            return (
             <article
               key={service.number}
+              data-home-service={home ? "" : undefined}
               id={home ? undefined : ["presencia", "clientes", "experiencia"][i]}
               className={`${s.card} ${i === 2 ? s.immersive : ""}`}
             >
@@ -103,7 +108,7 @@ export function ServicesSection({ home = false }: { home?: boolean }) {
                   <MoveUpRight size={22} aria-hidden="true" />
                 </div>
                 <p className={s.kind}>{home ? ["Micro-landing", "Web corporativa", "Web inmersiva"][i] : service.kind}</p>
-                <h3>{service.title}</h3>
+                <h3>{title}</h3>
                 <p className={s.body}>{service.body}</p>
                 {!home && <p className={s.detail}>{service.detail}</p>}
                 {!home && <ul className={s.tags}>
@@ -112,23 +117,23 @@ export function ServicesSection({ home = false }: { home?: boolean }) {
                   ))}
                 </ul>}
                 {home ? (
-                  <Link className={s.serviceLink} href={`/soluciones#${["presencia", "clientes", "experiencia"][i]}`}>Conocer {service.title} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                  <Link className={s.serviceLink} href={`/soluciones#${["presencia", "clientes", "experiencia"][i]}`}>Explorar {title} <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 ) : <BookingLink className={s.cta} />}
               </div>
-              <ServiceVisual index={i} />
+              {home ? <HomeServiceVisual index={i} /> : <ServiceVisual index={i} />}
             </article>
-          ))}
+            );
+          })}
         </div>
         <div className={s.note}>
           <p>
-            El diagnóstico define qué necesita tu negocio. Cada propuesta se
-            cotiza a medida.
+            {home ? "Descubre qué solución encaja mejor con tu negocio." : "El diagnóstico define qué necesita tu negocio. Cada propuesta se cotiza a medida."}
           </p>
-          {home ? <BookingLink className={s.cta} /> : (
-            <Link href="/soluciones">Explorar las soluciones <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          )}
+          <Link href="/soluciones" className={home ? s.exploreAll : undefined}>
+            {home ? "Explorar todas las soluciones" : "Explorar las soluciones"} <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
-      </div>
+      </Content>
     </section>
   );
 }
