@@ -23,7 +23,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={fontVariables}>
+    <html lang="es" className={fontVariables} data-scroll-behavior="smooth">
       <body id="top" className="studio-edition">
         <a className="skip-link" href="#contenido">
           Saltar al contenido

@@ -256,6 +256,9 @@
 [data-dragging="true"] .cover { cursor: grabbing; transition: none; }
 [data-dragging="true"] .coverButton { cursor: grabbing; }
 
+.detailSection { background: var(--ink); color: var(--paper); }
+.detailSection .label { color: #d6c4a3; }
+.closingSection { padding-bottom: var(--br-space-section); }
 .detail { display: grid; align-items: start; gap: clamp(18px, 4vw, 64px); margin-top: 26px; overflow-anchor: none; }
 .panelCopy { display: grid; }
 .panelCopy > div { grid-area: 1 / 1; }

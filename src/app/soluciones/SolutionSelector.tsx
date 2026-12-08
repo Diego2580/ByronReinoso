@@ -23,6 +23,7 @@ export function SolutionSelector({ children }: { children: ReactNode }) {
 function SolutionShowcase({ children, initial }: { children: ReactNode; initial: number }) {
   const [active, setActive] = useState(initial);
   const solution = solutions[active];
+  const detail = useRef<HTMLElement>(null);
   const gesture = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
   const suppressClick = useRef(false);
   const move = (direction: number) => setActive((index) => wrap(index + direction));
@@ -84,7 +85,11 @@ function SolutionShowcase({ children, initial }: { children: ReactNode; initial:
                     <div key={item.id} className={s.cover} data-position={offset === 2 ? -1 : offset}>
                       <button id={item.id} type="button" className={s.coverButton} aria-pressed={index === active}
                         aria-label={`${item.number} / ${item.title}`} aria-controls="solution-detail"
-                        onClick={() => setActive(index)}>
+                        onClick={() => {
+                          setActive(index);
+                          detail.current?.focus({ preventScroll: true });
+                          detail.current?.scrollIntoView({ behavior: "instant" });
+                        }}>
                         <span className={s.coverVisual}>
                           <SolutionPreview solution={item} decorative sizes="(min-width: 1300px) 610px, (min-width: 768px) 46vw, 68vw" />
                         </span>
@@ -106,7 +111,7 @@ function SolutionShowcase({ children, initial }: { children: ReactNode; initial:
           </div>
         </div>
       </section>
-      <section id="solution-detail" className={s.section} aria-labelledby="solution-detail-title">
+      <section ref={detail} id="solution-detail" tabIndex={-1} className={`${s.section} ${s.detailSection}`} aria-labelledby="solution-detail-title">
         <div className={s.inner}>
           <p className={s.label}>03 / EN DETALLE</p>
           <h2 id="solution-detail-title">Explora la solución</h2>
@@ -127,9 +132,11 @@ function SolutionShowcase({ children, initial }: { children: ReactNode; initial:
               <figcaption className={s.label}>Concepto visual / {solution.number}</figcaption>
             </figure>
           </div>
-          {children}
         </div>
       </section>
+      <div className={s.closingSection}>
+        <div className={s.inner}>{children}</div>
+      </div>
     </>
   );
 }
