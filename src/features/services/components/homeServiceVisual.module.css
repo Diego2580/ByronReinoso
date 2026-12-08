@@ -1,0 +1,67 @@
+.figure {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
+.figure.experience { align-self: stretch; }
+.caption {
+  padding: 0 clamp(16px, 3vw, 32px) 18px;
+  color: #554635;
+  font: 10px/1.5 var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.experience .caption { color: #d6c4a3; }
+.stage {
+  --visual-height: clamp(230px, 26vw, 335px);
+  position: relative;
+  min-height: var(--visual-height);
+  perspective: 980px;
+  overflow: clip;
+}
+.camera { position: absolute; inset: 0; transform-style: preserve-3d; }
+.artwork {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(calc(100% - clamp(28px, 4vw, 56px)), calc((var(--visual-height) - 22px) * 1.5));
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  overflow: hidden;
+  border: 1px solid #b08d574a;
+  border-radius: clamp(7px, .9vw, 13px);
+  box-shadow: 0 9px 18px #1111111a;
+  background: #f7f5f0;
+}
+.artwork img { object-fit: contain; }
+.experience .artwork { background: #111; border-color: #b08d5730; }
+.pause {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  margin-top: 8px;
+  color: #111;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pause:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pause { display: inline-flex; }
+  .camera { transform: rotateX(var(--pointer-x, 0deg)) rotateY(var(--pointer-y, 0deg)); transition: transform .5s var(--br-ease); }
+  .figure .artwork { animation: showcaseDrift var(--drift) ease-in-out var(--phase) infinite paused; }
+  .presence { --drift: 6.8s; --phase: -.8s; }
+  .commercial { --drift: 7.6s; --phase: -2.3s; }
+  .experience { --drift: 8.2s; --phase: -4.1s; }
+  :global([data-service-motion="running"]) :global([data-in-view="true"]) .artwork { animation-play-state: running; }
+  :global([data-service-motion="paused"]) .camera { transform: none; }
+}
+@keyframes showcaseDrift {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-4px) scale(1.012); }
+}
