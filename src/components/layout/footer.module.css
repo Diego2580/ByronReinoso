@@ -1,0 +1,25 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions .channel {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.channel:hover { color: #75572f; }
+.channel:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .actions { margin-inline-start: auto; }
+}
+
+@media (min-width: 701px) and (max-width: 940px) {
+  .main { column-gap: clamp(12px, 2vw, 22px); }
+  .main nav { flex-wrap: wrap; gap: 12px; }
+}

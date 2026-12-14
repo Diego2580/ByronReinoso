@@ -1,0 +1,147 @@
+.visual {
+  --play-state: paused;
+  --cycle: 8s;
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.visual[data-playing="true"] { --play-state: running; }
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 560 / 374;
+  background: #111;
+  mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent);
+}
+.stage :is(div, svg) { position: absolute; inset: 0; }
+.poster, .noScript { background: url("/contacto/cinematic/connection.webp") center / 100% 100% no-repeat; }
+.take { pointer-events: none; }
+.opening {
+  background: #111;
+  animation: opening var(--cycle) step-end infinite var(--play-state);
+}
+.human, .robot {
+  background: center / 100% 100% no-repeat;
+  animation: reach var(--cycle) cubic-bezier(.45, .05, .3, 1) infinite var(--play-state);
+}
+.human {
+  --start: -22%;
+  --mid: -10%;
+  background-image: url("/contacto/cinematic/human.webp");
+}
+.robot {
+  --start: 22%;
+  --mid: 10%;
+  background-image: url("/contacto/cinematic/robot.webp");
+}
+.atlas {
+  background: #111 url("/contacto/cinematic/transition.webp") 0 0 / 600% 500% no-repeat;
+  animation:
+    gripVisibility var(--cycle) step-end infinite var(--play-state),
+    gripFrames var(--cycle) step-end infinite var(--play-state);
+}
+.light { width: 100%; height: 100%; overflow: visible; }
+.trace {
+  stroke: #b08d57;
+  stroke-width: 1;
+  animation: trace var(--cycle) ease infinite var(--play-state);
+}
+.sweep {
+  stroke: #f0c994;
+  stroke-width: 1.7;
+  stroke-dasharray: .2 .8;
+  animation: sweep var(--cycle) ease infinite var(--play-state);
+}
+.glow {
+  background: radial-gradient(ellipse 20% 24% at 54% 47%, #e7bd7c54, transparent);
+  mix-blend-mode: screen;
+  animation: glow var(--cycle) ease infinite var(--play-state);
+}
+.motionControl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end end;
+  padding: 10px;
+  cursor: pointer;
+}
+.motionControl span {
+  padding: 8px 10px;
+  border: 1px solid #e2c79d77;
+  background: #111;
+  color: #e2c79d;
+  font-size: 12px;
+  opacity: 0;
+}
+.motionControl:focus-visible { outline: 2px solid #e2c79d; outline-offset: 2px; }
+.motionControl:focus span { opacity: 1; }
+@media (hover: hover) { .motionControl:hover span { opacity: 1; } }
+
+@keyframes opening {
+  0%, 88.125%, 100% { visibility: visible; }
+  32% { visibility: hidden; }
+}
+@keyframes reach {
+  0%, 100% { transform: translateX(var(--start)); }
+  18.75% { transform: translateX(var(--mid)); }
+  32%, 88.125% { transform: translateX(0); }
+}
+@keyframes gripVisibility {
+  0%, 56.25%, 88.125%, 100% { visibility: hidden; }
+  32%, 75% { visibility: visible; }
+}
+/* The 6 × 5 atlas advances from the open pose, then retraces the same frames. */
+@keyframes gripFrames {
+  0%, 100% { background-position: 0 0; }
+  32%, 87.6875% { background-position: 0% 0%; }
+  32.6875%, 87.25% { background-position: 20% 0%; }
+  33.375%, 86.8125% { background-position: 40% 0%; }
+  34.0625%, 86.375% { background-position: 60% 0%; }
+  34.75%, 85.9375% { background-position: 80% 0%; }
+  35.4375%, 85.5% { background-position: 100% 0%; }
+  36.125%, 85.0625% { background-position: 0% 25%; }
+  36.8125%, 84.625% { background-position: 20% 25%; }
+  37.5%, 84.1875% { background-position: 40% 25%; }
+  38.1875%, 83.75% { background-position: 60% 25%; }
+  38.875%, 83.3125% { background-position: 80% 25%; }
+  39.5625%, 82.875% { background-position: 100% 25%; }
+  40.25%, 82.4375% { background-position: 0% 50%; }
+  40.9375%, 82% { background-position: 20% 50%; }
+  41.625%, 81.5625% { background-position: 40% 50%; }
+  42.3125%, 81.125% { background-position: 60% 50%; }
+  43%, 80.6875% { background-position: 80% 50%; }
+  43.6875%, 80.25% { background-position: 100% 50%; }
+  44.375%, 79.8125% { background-position: 0% 75%; }
+  45.0625%, 79.375% { background-position: 20% 75%; }
+  45.75%, 78.9375% { background-position: 40% 75%; }
+  46.4375%, 78.5% { background-position: 60% 75%; }
+  47.125%, 78.0625% { background-position: 80% 75%; }
+  47.8125%, 77.625% { background-position: 100% 75%; }
+  48.5%, 77.1875% { background-position: 0% 100%; }
+  49.1875%, 76.75% { background-position: 20% 100%; }
+  49.875%, 76.3125% { background-position: 40% 100%; }
+  50.5625%, 75.875% { background-position: 60% 100%; }
+  51.25%, 75.4375% { background-position: 80% 100%; }
+  51.9375%, 75% { background-position: 100% 100%; }
+}
+@keyframes trace {
+  0%, 35%, 93%, 100% { opacity: 0; }
+  46% { opacity: .42; }
+  65% { opacity: .22; }
+  75% { opacity: .32; }
+}
+@keyframes sweep {
+  0%, 35% { opacity: 0; stroke-dashoffset: .99; }
+  43% { opacity: .9; }
+  55%, 100% { opacity: 0; stroke-dashoffset: -.16; }
+}
+@keyframes glow { 0%, 35% { opacity: 0; } 42% { opacity: .85; } 53%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual[data-preparing="true"] .poster { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .take, .motionControl { display: none; }
+}

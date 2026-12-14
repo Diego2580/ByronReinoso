@@ -1,8 +1,7 @@
 import { ArrowUpRight, MessageCircle, Mail } from "lucide-react";
-import { site, contact } from "@/content/site";
+import { site, contact, contactLinks } from "@/content/site";
 import { BookingLink } from "@/components/ui/BookingLink";
 export function Diagnostic() {
-  const whatsapp = contact.whatsappNumber.replace(/\D/g, "");
   return (
     <section id="diagnostico" className="diagnostic">
       <div className="wrap diagnostic-grid">
@@ -28,18 +27,20 @@ export function Diagnostic() {
               <p>{site.diagnostic.pendingBody}</p>
             </>
           )}
-          {whatsapp && (
+          {contactLinks.whatsapp && (
             <a
               className="contact-link"
-              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`}
+              href={contactLinks.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <MessageCircle size={18} />
               {site.diagnostic.whatsapp}
               <ArrowUpRight size={16} />
             </a>
           )}
-          {contact.email && (
-            <a className="contact-link" href={`mailto:${contact.email}`}>
+          {contactLinks.email && (
+            <a className="contact-link" href={contactLinks.email}>
               <Mail size={18} />
               {site.diagnostic.email}
               <ArrowUpRight size={16} />

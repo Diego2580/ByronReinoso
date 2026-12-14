@@ -1,11 +1,20 @@
 // Editar aquí la versión española. Una futura versión inglesa puede usar la misma estructura.
 export const contact = {
   calendarUrl: "", // URL https de la agenda real
-  whatsappNumber: "", // Formato internacional, solo dígitos
-  email: "",
+  whatsappNumber: "+1 646 378 9874",
+  email: "byronreinoso1@gmail.com",
   domain: "",
-  whatsappMessage: "Hola Byron, quiero cotizar una web para mi negocio",
+  whatsappMessage: "Hola Byron, visité tu página web y me gustaría conversar contigo sobre mi negocio.",
+  emailSubject: "Consulta desde tu página web",
 };
+const whatsappDigits = contact.whatsappNumber.replace(/\D/g, "");
+const emailAddress = contact.email.trim();
+
+export const contactLinks = {
+  whatsapp: whatsappDigits ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(contact.whatsappMessage)}` : "",
+  email: emailAddress ? `mailto:${emailAddress}?subject=${encodeURIComponent(contact.emailSubject)}` : "",
+};
+
 export const bookingHref = contact.calendarUrl || "/contacto#diagnostico";
 export const site = {
   name: "Byron Reinoso",
