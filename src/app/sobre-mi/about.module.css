@@ -1,0 +1,169 @@
+.page {
+  --paper: #f7f5f0;
+  --ink: #111;
+  --metal: #b08d57;
+  --rule: #11111126;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.inner { width: min(1320px, calc(100% - clamp(40px, 10vw, 144px))); margin-inline: auto; }
+.page :is(header, section) { padding-block: var(--br-space-section); }
+.label { font: 400 11px/1.5 var(--font-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.page :is(h1, h2, h3) { font: 400 clamp(33px, 5.1vw, 76px)/1.05 var(--font-display), Georgia, serif; letter-spacing: -.045em; }
+.page h2 { margin-block: 16px 0; max-width: 20ch; text-wrap: balance; }
+.page h3 { font-size: clamp(26px, 3vw, 43px); }
+.page p:not(.label) { max-width: 51ch; line-height: 1.65; }
+.page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.hero .inner {
+  display: grid;
+  grid-template-areas: "title" "portrait" "copy";
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+.heroTitle { grid-area: title; }
+.hero h1 { margin-top: 16px; font-size: clamp(41px, 6vw, 91px); }
+.hero h1 span { display: block; }
+.hero h1 span:last-child { color: var(--br-muted); }
+.portrait { grid-area: portrait; position: relative; isolation: isolate; width: min(100% - 13px, 480px); justify-self: center; }
+.portrait img, .reportage img { display: block; width: 100%; height: auto; filter: saturate(.72); }
+.portrait img { outline: 1px solid var(--rule); }
+.portrait::after { content: ""; position: absolute; z-index: -1; inset: 10px -10px -10px 10px; border: 1px solid var(--metal); }
+.orbit { display: none; }
+.heroCopy { grid-area: copy; padding-inline-start: 18px; border-inline-start: 1px solid var(--metal); }
+
+.perspective { border-top: 1px solid var(--rule); }
+.perspective .inner {
+  display: grid;
+  grid-template-areas: "title" "photo" "copy";
+  gap: clamp(22px, 3.5vw, 54px);
+}
+.perspectiveTitle { grid-area: title; }
+.perspectiveCopy { grid-area: copy; }
+.perspectiveCopy p + p { margin-top: 12px; }
+.reportage { grid-area: photo; width: min(calc(100% - 10px), 460px); margin: 0; }
+.reportageFrame { position: relative; isolation: isolate; }
+.reportageFrame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9px -9px -9px 9px;
+  border: 1px solid var(--metal);
+}
+.reportage figcaption { margin-top: 18px; color: var(--br-muted); }
+.trajectoryDetails {
+  position: relative;
+  display: grid;
+  gap: 14px clamp(16px, 2vw, 26px);
+  margin-top: clamp(20px, 3vw, 38px);
+  padding-top: clamp(16px, 2vw, 25px);
+  border-top: 1px solid var(--rule);
+}
+.trajectoryDetails::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: var(--metal);
+  transform-origin: left;
+}
+.experience { display: grid; gap: 6px; }
+.experience strong {
+  font: 400 clamp(38px, 5vw, 67px)/1 var(--font-display), Georgia, serif;
+  letter-spacing: -.045em;
+}
+.experience span { font-size: 14px; color: var(--br-muted); }
+.education { align-self: end; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.education li { padding-block: 7px; border-bottom: 1px solid var(--rule); }
+.collaboration .inner, .closing .inner { display: grid; gap: clamp(25px, 5vw, 80px); }
+
+.principles { background: var(--ink); color: var(--paper); }
+.principles .label, .bigNumber { color: #d6c4a3; }
+.principleList { list-style: none; padding: 0; }
+.principleList { margin-top: clamp(28px, 5vw, 64px); border-bottom: 1px solid #f7f5f040; }
+.principleList li {
+  display: grid;
+  grid-template-columns: minmax(42px, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px 20px;
+  padding-block: clamp(20px, 3vw, 40px);
+  border-top: 1px solid #f7f5f040;
+}
+.principleList p { grid-column: 2; }
+.bigNumber { font: 400 clamp(31px, 5vw, 67px)/1 var(--font-display), Georgia, serif; }
+
+.collaboration { background: var(--br-paper); }
+.collaborationCopy { align-self: center; padding-inline-start: clamp(16px, 2.4vw, 32px); border-inline-start: 1px solid var(--metal); }
+.collaborationCopy p + p { margin-top: 14px; }
+
+.closing .inner { align-items: end; padding-inline-start: clamp(16px, 3vw, 40px); border-inline-start: 1px solid var(--metal); }
+.primary { display: inline-flex; margin-top: 18px; align-items: center; gap: 12px; }
+.primary { padding: 10px 16px; min-height: 48px; background: var(--ink); color: var(--paper); }
+.primary:focus-visible { outline-color: var(--ink); }
+.primary svg { color: #d6c4a3; }
+.page a svg { flex: none; }
+
+@media (min-width: 48rem) {
+  .perspective .inner {
+    grid-template: "photo title" auto "photo copy" auto / minmax(0, .92fr) minmax(0, 1.08fr);
+    column-gap: clamp(36px, 6vw, 100px);
+    row-gap: clamp(18px, 2.6vw, 34px);
+  }
+  .perspectiveTitle { align-self: end; }
+  .reportage { align-self: center; }
+  .collaboration .inner, .closing .inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .principleList li { grid-template-columns: minmax(54px, .32fr) minmax(0, 1.55fr) minmax(0, 1fr); }
+  .principleList p { grid-column: auto; }
+}
+
+@media (min-width: 55rem) {
+  .hero .inner { grid-template: "title portrait" auto "copy portrait" auto / minmax(0, 1.33fr) minmax(0, 1fr); row-gap: 24px; }
+  .heroTitle { align-self: end; }
+  .heroCopy { align-self: start; }
+  .orbit { display: block; position: absolute; z-index: -1; inset: 22% 19% 30% -12%; border: 1px solid var(--metal); border-radius: 50%; transform: rotate(-30deg); }
+}
+
+@media (min-width: 64rem) {
+  .trajectoryDetails { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span, .portrait img { animation: appear .75s var(--br-ease) backwards; }
+  .hero h1 span:nth-child(2) { animation-delay: 90ms; }
+  .portrait img { animation-delay: 150ms; }
+  .orbit { animation: orbit .95s var(--br-ease) backwards; }
+  .page a svg { transition: transform var(--br-duration) var(--br-ease); }
+  .page a:is(:hover, :focus-visible) svg { transform: translate(3px, -2px); }
+
+  @supports (animation-timeline: view()) {
+    .page section h2, .reportage img {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .perspectiveCopy p, .experience {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .perspectiveCopy p:nth-child(2) { animation-range: entry 8% entry 78%; }
+    .perspectiveCopy p:nth-child(3) { animation-range: entry 16% entry 86%; }
+    .trajectoryDetails::before {
+      animation: trajectoryRule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .principleList li {
+      animation: rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes appear { from { opacity: .45; transform: translateY(12px); } }
+@keyframes orbit { from { opacity: .35; transform: rotate(-20deg) translateX(8px); } }
+@keyframes rule { from { border-top-color: transparent; } }
+@keyframes trajectoryRule { from { transform: scaleX(0); } }
