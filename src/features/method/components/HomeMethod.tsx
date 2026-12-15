@@ -10,7 +10,7 @@ export function HomeMethod() {
   const lastScroll = useRef(0);
   const [direction, setDirection] = useState("down");
   useEffect(() => {
-    const query = matchMedia("(min-width: 280px) and (min-height: 480px)");
+    const query = matchMedia("(min-width: 280px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)");
     let frame = 0, fitFrame = 0;
     const update = () => {
       frame = 0;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { SolutionPreview } from "./SolutionPreview";
 import { solutions, type Solution } from "./solutions";
@@ -26,11 +26,29 @@ function HeroWindow({ solution, sizes, className }: {
 }
 
 export function SolutionHeroVisual() {
+  const stage = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
+  const moving = inView && tabVisible && !paused;
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const updateVisibility = () => setTabVisible(!document.hidden);
+    observer.observe(element);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
 
   function tilt(event: PointerEvent<HTMLElement>) {
-    if (paused || event.pointerType !== "mouse" || !window.matchMedia("(min-width: 56.25rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!moving || event.pointerType !== "mouse" || !window.matchMedia("(min-width: 56.25rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - left) / width * 2 - 1;
     const y = (event.clientY - top) / height * 2 - 1;
@@ -44,8 +62,8 @@ export function SolutionHeroVisual() {
   }
 
   return (
-    <figure className={s.heroVisual} data-paused={paused}>
-      <div className={s.heroStage}>
+    <figure className={s.heroVisual} data-paused={!moving}>
+      <div className={s.heroStage} ref={stage}>
         <div className={s.heroPerspective} onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
           <div className={s.heroShadow} aria-hidden="true" />
           <div className={s.heroCursor} ref={cursor}>

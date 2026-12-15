@@ -17,6 +17,8 @@
 }
 .stage :is(div, svg) { position: absolute; inset: 0; }
 .poster, .noScript { background: url("/contacto/cinematic/connection.webp") center / 100% 100% no-repeat; }
+.preparing { display: none; background: #111; }
+.preparing :is(.human, .robot) { animation: none; transform: translateX(var(--start)); }
 .take { pointer-events: none; }
 .opening {
   background: #111;
@@ -67,7 +69,7 @@
   padding: 10px;
   cursor: pointer;
 }
-.motionControl span {
+.motionLabel {
   padding: 8px 10px;
   border: 1px solid #e2c79d77;
   background: #111;
@@ -76,8 +78,25 @@
   opacity: 0;
 }
 .motionControl:focus-visible { outline: 2px solid #e2c79d; outline-offset: 2px; }
-.motionControl:focus span { opacity: 1; }
-@media (hover: hover) { .motionControl:hover span { opacity: 1; } }
+.motionControl:focus-visible .motionLabel { opacity: 1; }
+@media (hover: hover) { .motionControl:hover .motionLabel { opacity: 1; } }
+
+.touchCue { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .touchCue {
+    position: absolute;
+    inset: auto 10px 10px auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #e2c79d77;
+    background: #111;
+    color: #e2c79d;
+  }
+  .motionLabel { margin-inline-end: 50px; }
+}
 
 @keyframes opening {
   0%, 88.125%, 100% { visibility: visible; }
@@ -140,7 +159,7 @@
 @keyframes glow { 0%, 35% { opacity: 0; } 42% { opacity: .85; } 53%, 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .visual[data-preparing="true"] .poster { visibility: hidden; }
+  .visual[data-preparing="true"] .preparing { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .take, .motionControl { display: none; }

@@ -98,9 +98,11 @@ export function DigitalExperience() {
       setMobile(media.matches);
       setTablet(tabletMedia.matches);
     };
+    const syncMotion = () => setPaused(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
     const initialization = requestAnimationFrame(() => {
       resize();
-      setPaused(motion.matches);
       try {
         const canvas = document.createElement("canvas"),
           gl = canvas.getContext("webgl2");
@@ -130,6 +132,7 @@ export function DigitalExperience() {
     return () => {
       cancelAnimationFrame(initialization);
       observer.disconnect();
+      motion.removeEventListener("change", syncMotion);
       media.removeEventListener("change", resize);
       tabletMedia.removeEventListener("change", resize);
       document.removeEventListener("visibilitychange", visibility);
@@ -139,8 +142,22 @@ export function DigitalExperience() {
     const element = root.current;
     if (!element) return;
     gsap.registerPlugin(ScrollTrigger);
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const scrollPose = { progress: 0 };
+    let resume: gsap.core.Tween | undefined;
+    let entrancePlayed = preference.matches;
+
+    const paintPose = (progress: number) => {
+      state.current.progress = progress;
+      element.style.setProperty("--progress", String(progress));
+      element.dataset.progress = progress.toFixed(4);
+      state.current.invalidate();
+    };
+
     const motionMedia = gsap.matchMedia();
     motionMedia.add("(prefers-reduced-motion: no-preference)", () => {
+      if (entrancePlayed) return;
+      entrancePlayed = true;
       const entrance = gsap.context(() => {
         gsap.from(element.querySelectorAll("h1 > span"), {
           y: 28,
@@ -152,7 +169,7 @@ export function DigitalExperience() {
       return () => entrance.revert();
     });
     const context = gsap.context(() => {
-      gsap.to(state.current, {
+      gsap.to(scrollPose, {
         progress: 1,
         ease: "none",
         scrollTrigger: {
@@ -172,10 +189,7 @@ export function DigitalExperience() {
           invalidateOnRefresh: true,
         },
         onUpdate: () => {
-          const p = state.current.progress;
-          element.style.setProperty("--progress", String(p));
-          element.dataset.progress = p.toFixed(4);
-          state.current.invalidate();
+          if (!preference.matches && !resume) paintPose(scrollPose.progress);
         },
       });
       if (philosophy.current)
@@ -214,6 +228,23 @@ export function DigitalExperience() {
           },
         );
     }, element);
+    const resumeMotion = () => {
+      resume?.kill();
+      resume = undefined;
+      if (preference.matches) return;
+
+      const frozen = state.current.progress;
+      const blend = { amount: 0 };
+      resume = gsap.to(blend, {
+        amount: 1,
+        duration: 0.32,
+        ease: "power2.out",
+        onUpdate: () => paintPose(frozen + (scrollPose.progress - frozen) * blend.amount),
+        onComplete: () => { resume = undefined; },
+      });
+      ScrollTrigger.update();
+    };
+    preference.addEventListener("change", resumeMotion);
     let alive = true;
     let refreshFrame = 0;
     const measure = () => {
@@ -243,6 +274,8 @@ export function DigitalExperience() {
       cancelAnimationFrame(refreshFrame);
       resizeObserver.disconnect();
       viewport?.removeEventListener("resize", refresh);
+      preference.removeEventListener("change", resumeMotion);
+      resume?.kill();
       motionMedia.revert();
       context.revert();
     };

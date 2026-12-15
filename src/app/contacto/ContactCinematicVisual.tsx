@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import s from "./contactCinematic.module.css";
 
 const assets = "/contacto/cinematic/";
@@ -65,6 +66,10 @@ export function ContactCinematicVisual() {
       <div className={s.stage} ref={stage} role="img" aria-label="Una mano humana y una mano robótica se estrechan.">
         <div className={s.poster} aria-hidden="true" />
         <noscript><div className={s.noScript} aria-hidden="true" /></noscript>
+        <div className={s.preparing} aria-hidden="true">
+          <div className={s.human} />
+          <div className={s.robot} />
+        </div>
         {animated && (
           <div className={s.take} aria-hidden="true">
             <div className={s.opening}>
@@ -82,7 +87,8 @@ export function ContactCinematicVisual() {
       </div>
       {animated && (
         <button className={s.motionControl} type="button" onClick={() => setPaused((value) => !value)}>
-          <span>{paused ? "Reanudar cinemática" : "Detener cinemática"}</span>
+          <span className={s.touchCue} aria-hidden="true">{paused ? <Play size={15} /> : <Pause size={15} />}</span>
+          <span className={s.motionLabel}>{paused ? "Reanudar cinemática" : "Detener cinemática"}</span>
         </button>
       )}
     </div>
